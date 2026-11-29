@@ -1,10 +1,333 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>生命保険の比較</title>
+<style>
+:root{ --main:#0f766e; --main2:#0b5a54; --accent:#e8a020; --bg:#f4f7f7; --card:#fff; --ink:#1d2733; --sub:#5c6a76; --line:#e2e8e6; }
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body{ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); padding-bottom:86px; }
+header{ background:linear-gradient(135deg,var(--main),var(--main2)); color:#fff; padding:16px 18px 14px; position:sticky; top:0; z-index:10; }
+header h1{ font-size:19px; letter-spacing:.03em; }
+header p{ font-size:12px; opacity:.85; margin-top:2px; }
+main{ padding:14px; max-width:640px; margin:0 auto; }
+.screen{ display:none; }
+.screen.active{ display:block; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
+.card h2{ font-size:16px; margin-bottom:8px; }
+.card h3{ font-size:14px; margin-bottom:6px; }
+.card p, .card li{ font-size:14px; line-height:1.65; }
+.card ul{ padding-left:18px; }
+.small{ font-size:12px; color:var(--sub); line-height:1.6; }
+.hero{ text-align:center; padding:22px 16px; }
+.heroIcon{ width:104px; height:104px; margin:0 auto 10px; border-radius:50%; background:#e6f4f2; display:flex; align-items:center; justify-content:center; font-size:52px; }
+.badge{ display:inline-block; background:var(--accent); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:3px 10px; margin-bottom:8px; }
+.tipBox{ background:#f0faf8; border:1px solid #cdeae4; border-radius:10px; padding:12px; font-size:14px; line-height:1.7; }
+table.cmp{ width:100%; border-collapse:collapse; font-size:12.5px; }
+table.cmp th, table.cmp td{ border:1px solid var(--line); padding:7px 8px; text-align:left; line-height:1.5; }
+table.cmp th{ background:#eef6f4; white-space:nowrap; }
+.tag{ display:inline-block; font-size:11px; border-radius:6px; padding:2px 7px; margin-right:4px; background:#eef2f5; color:var(--sub); }
+.tag.good{ background:#e2f4ea; color:#177245; }
+.tag.warn{ background:#fdeeda; color:#9a6206; }
+.field{ margin-bottom:12px; }
+.field label{ display:block; font-size:13px; font-weight:700; margin-bottom:5px; }
+.field input, .field select{ width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.btn{ display:block; width:100%; background:var(--main); color:#fff; border:none; font-size:16px; font-weight:700; padding:13px; border-radius:12px; cursor:pointer; }
+.btn:active{ opacity:.85; }
+.btn.gold{ background:var(--accent); }
+.btn.ghost{ background:#fff; color:var(--main); border:1.5px solid var(--main); }
+.result{ background:#f0faf8; border:1.5px solid var(--main); border-radius:12px; padding:14px; margin-top:12px; }
+.result .big{ font-size:26px; font-weight:800; color:var(--main2); }
+.bar{ height:14px; border-radius:7px; background:#e5ecea; overflow:hidden; margin:6px 0 10px; }
+.bar > div{ height:100%; background:var(--main); }
+.locked{ position:relative; }
+.lockCover{ display:flex; align-items:center; gap:8px; background:#fdf6e3; border:1px dashed var(--accent); border-radius:10px; padding:11px 12px; font-size:13.5px; font-weight:700; color:#8a5d05; cursor:pointer; }
+nav{ position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); display:flex; z-index:20; padding-bottom:env(safe-area-inset-bottom); }
+nav button{ flex:1; background:none; border:none; padding:8px 2px 7px; font-size:11px; color:var(--sub); cursor:pointer; white-space:nowrap; }
+nav button .ic{ display:block; font-size:20px; margin-bottom:1px; }
+nav button.on{ color:var(--main); font-weight:700; }
+.sheet{ position:fixed; inset:0; background:rgba(10,25,22,.55); display:none; z-index:50; align-items:flex-end; justify-content:center; }
+.sheet.open{ display:flex; }
+.sheetIn{ background:#fff; width:100%; max-width:640px; border-radius:18px 18px 0 0; padding:20px 18px 26px; }
+.sheetIn h2{ font-size:17px; margin-bottom:8px; }
+.sheetIn li{ font-size:14px; line-height:1.7; }
+.sheetIn ul{ padding-left:18px; margin-bottom:12px; }
+.price{ font-size:24px; font-weight:800; color:var(--main2); text-align:center; margin:10px 0; }
+a{ color:var(--main); }
+.profIcon{ width:88px; height:88px; border-radius:50%; background:#e6f4f2; display:flex; align-items:center; justify-content:center; font-size:44px; margin:0 auto 8px; }
+</style>
 </head>
 <body>
-<p>準備中です。</p>
+<header>
+<h1>🛡️ 生命保険の比較</h1>
+<p>保険の種類をくらべて、必要な保障を考える</p>
+</header>
+<main>
+
+<section id="scr-home" class="screen active">
+<div class="card hero">
+<div class="heroIcon">🛡️</div>
+<div class="badge">FP池田の保険ガイド</div>
+<h2>生命保険の比較</h2>
+<p>保険は「種類」ごとに役割がちがいます。<br>まずは公的保障を知って、足りない分だけ入るのが基本です。</p>
+</div>
+<div class="card">
+<h2>💡 今日のワンポイント</h2>
+<div class="tipBox" id="dailyTip"></div>
+</div>
+<div class="card">
+<h2>このアプリでできること</h2>
+<ul>
+<li>保険の種類くらべ（8種類）</li>
+<li>必要保障額のかんたん診断</li>
+<li>公的保障（遺族年金・高額療養費など）の解説</li>
+</ul>
+<p class="small" style="margin-top:8px;">※特定の保険会社・商品の比較や推奨はしていません。保険の種類ごとの一般的な仕組みを解説するアプリです。</p>
+</div>
+<div class="card" id="premiumCard">
+<h2>👑 プレミアム</h2>
+<p>全8種類の比較・診断の内訳表示・公的保障の全解説が使えます（買い切り¥800）。</p>
+<button class="btn gold" style="margin-top:10px;" onclick="openPaywall()">プレミアムを見る</button>
+</div>
+</section>
+
+<section id="scr-cmp" class="screen">
+<div class="card">
+<h2>保険の種類くらべ</h2>
+<p class="small">タップで詳しく見られます。保険料の傾向は同条件での一般的な目安です。</p>
+</div>
+<div id="cmpList"></div>
+</section>
+
+<section id="scr-diag" class="screen">
+<div class="card">
+<h2>必要保障額のかんたん診断</h2>
+<p class="small">万一のときに家族の生活費として必要になる金額の目安を計算します（死亡保障の目安）。</p>
+</div>
+<div class="card">
+<div class="field"><label>あなたの年齢</label><input type="number" id="dAge" inputmode="numeric" value="40"></div>
+<div class="field"><label>配偶者はいますか</label><select id="dSpouse"><option value="1">いる</option><option value="0">いない</option></select></div>
+<div class="field"><label>一番下のお子さんの年齢（いない場合は0）</label><input type="number" id="dChild" inputmode="numeric" value="8"></div>
+<div class="field"><label>月の生活費（万円）</label><input type="number" id="dCost" inputmode="numeric" value="25"></div>
+<div class="field"><label>住宅ローン残高（万円・団信に入っていない場合）</label><input type="number" id="dLoan" inputmode="numeric" value="0"></div>
+<div class="field"><label>現在の貯蓄（万円）</label><input type="number" id="dSave" inputmode="numeric" value="300"></div>
+<button class="btn" onclick="runDiag()">診断する</button>
+<div id="diagResult"></div>
+</div>
+</section>
+
+<section id="scr-pub" class="screen">
+<div class="card">
+<h2>公的保障を知ろう</h2>
+<p class="small">民間の保険に入る前に、国や会社から出るお金を知っておくと、入りすぎを防げます。金額は2025年度の目安です。</p>
+</div>
+<div id="pubList"></div>
+</section>
+
+<section id="scr-prof" class="screen">
+<div class="card hero">
+<div class="profIcon">🧑‍🏫</div>
+<h2>FP池田</h2>
+<p>AFP／FP1級取得に向けて勉強中。<br>お金の基礎をやさしく発信しています。</p>
+</div>
+<div class="card">
+<h2>リンク</h2>
+<p>𝕏：<a href="https://x.com/ssbqk767" target="_blank" rel="noopener">@ssbqk767</a></p>
+<p style="margin-top:6px;">YouTube：<a href="https://www.youtube.com/@IkedaFP" target="_blank" rel="noopener">FP池田チャンネル</a></p>
+</div>
+<div class="card">
+<h2>ご注意</h2>
+<p class="small">このアプリは一般的な情報提供を目的としたもので、特定の保険商品の推奨・募集や、個別の加入判断の助言を行うものではありません。金額や制度は目安であり、最新の内容は公的機関や各保険会社の資料でご確認ください。実際の加入・見直しは、必要に応じて専門家にご相談ください。</p>
+</div>
+<div class="card" id="profPremiumCard">
+<h2>👑 プレミアム</h2>
+<button class="btn gold" onclick="openPaywall()">プレミアムを見る（¥800・買い切り）</button>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button data-scr="scr-home" class="on"><span class="ic">🏠</span>ホーム</button>
+<button data-scr="scr-cmp"><span class="ic">⚖️</span>くらべる</button>
+<button data-scr="scr-diag"><span class="ic">🧮</span>診断</button>
+<button data-scr="scr-pub"><span class="ic">🏛️</span>公的保障</button>
+<button data-scr="scr-prof"><span class="ic">👤</span>プロフィール</button>
+</nav>
+
+<div class="sheet" id="paywall">
+<div class="sheetIn">
+<h2>👑 プレミアム（買い切り）</h2>
+<ul>
+<li>保険の種類くらべ 全8種類＋一覧表</li>
+<li>必要保障額診断の内訳表示（遺族年金の見込み額つき）</li>
+<li>公的保障の解説 全6項目</li>
+</ul>
+<div class="price">¥800</div>
+<button class="btn gold" id="buyBtn">購入する</button>
+<button class="btn ghost" id="restoreBtn" style="margin-top:8px;">購入を復元する</button>
+<button class="btn ghost" style="margin-top:8px; border:none; color:var(--sub);" onclick="closePaywall()">閉じる</button>
+<p class="small" id="payNote" style="margin-top:8px;">※これはプレビュー版です。購入ボタンでそのまま解放されます（実際の課金はApp Store版で行われます）。</p>
+</div>
+</div>
+
+<script>
+const navBtns = document.querySelectorAll('nav button');
+navBtns.forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(b.dataset.scr).classList.add('active');
+  navBtns.forEach(x=>x.classList.toggle('on', x===b));
+  window.scrollTo(0,0);
+}));
+
+const TIPS = [
+'死亡保障の必要額は「末子が独立するまで」が一つの目安。子どもが育つほど必要額は減っていきます。',
+'住宅ローンに団体信用生命保険（団信）が付いていれば、万一のときローンは完済されます。その分、死亡保障は少なくて済みます。',
+'医療保険の前に知りたいのが高額療養費制度。一般的な所得なら、月の医療費の自己負担は約9万円前後が上限の目安です。',
+'遺族年金は「18歳までの子がいる配偶者」が手厚い制度。子がいない場合は受け取れる年金が大きく変わります。',
+'終身保険は保障が一生涯続きますが、同じ保障額なら定期保険より保険料は高め。目的に合わせて使い分けるのが基本です。',
+'収入保障保険は、万一のあと毎月お金を受け取るタイプ。年々受け取り総額が減る仕組みで、必要額の減り方と合っています。',
+'保険の見直しは「結婚・出産・住宅購入・子の独立」などライフイベントのときが基本です。',
+'終身保険は「終身払い（一生涯払い続ける）」か「有期払い（60歳などで払い終わる）」かで総支払額が大きく変わります。保障が一生涯でも、支払いに終わりがあるタイプを選べます。'
+];
+document.getElementById('dailyTip').textContent = TIPS[new Date().getDate() % TIPS.length];
+
+const TYPES = [
+{ name:'定期保険', icon:'📅', cost:'割安', period:'一定期間', refund:'ほぼなし', pay:'期間中ずっと払う',
+  desc:'決まった期間だけ死亡保障を用意する保険。掛け捨てが基本で、同じ保障額なら最も保険料を抑えやすいタイプです。',
+  fit:'子育て期間だけ大きな保障がほしい人', tags:[['大きな保障向き','good'],['掛け捨て','warn']] },
+{ name:'収入保障保険', icon:'📆', cost:'割安', period:'一定期間', refund:'ほぼなし', pay:'期間中ずっと払う',
+  desc:'万一のあと、保険金を毎月（年金形式で）受け取る保険。受け取り総額は年々減っていくため、保険料は定期保険よりさらに抑えられる傾向があります。',
+  fit:'生活費として毎月受け取りたい人', tags:[['毎月受取','good'],['掛け捨て','warn']] },
+{ name:'終身保険', icon:'♾️', cost:'割高', period:'一生涯', refund:'あり', pay:'終身払い／有期払い',
+  desc:'保障が一生涯続く保険。解約返戻金があり、死亡保障と貯蓄を兼ねる形で使われます。同じ保障額なら定期保険より保険料はかなり高くなります。いちばん大事な分かれ目は保険料の払い方で、「終身払い＝生きている間ずっと払い続ける」と「有期払い＝60歳・65歳までなど途中で払い終わる」があります。有期払いは月々の保険料は高めですが、払い終わればお金を払わずに保障だけが一生涯残ります。',
+  fit:'葬儀費用など一生涯の保障がほしい人', tags:[['一生涯保障','good'],['貯蓄性あり','good'],['払い方に注意','warn']] },
+{ name:'養老保険', icon:'🎓', cost:'割高', period:'一定期間', refund:'満期金あり', pay:'満期まで払う（終わりあり）',
+  desc:'期間が決まっていて、満期になると死亡保険金と同額の満期保険金を受け取る保険。貯蓄性は高い分、保険料も高めです。',
+  fit:'保障と満期の受け取りを両立したい人', tags:[['満期金あり','good']] },
+{ name:'医療保険', icon:'🏥', cost:'中くらい', period:'定期／終身', refund:'ほぼなし', pay:'終身払い／有期払いを選べる',
+  desc:'入院・手術などに備える保険。公的な健康保険と高額療養費制度があるため、「公的保障で足りない分」を補う考え方が基本です。',
+  fit:'入院時の自己負担や差額ベッド代が心配な人', tags:[['入院・手術','good']] },
+{ name:'がん保険', icon:'🎗️', cost:'中くらい', period:'定期／終身', refund:'ほぼなし', pay:'終身払い／有期払いを選べる',
+  desc:'がんと診断されたときの一時金や、入院・通院治療に備える保険。診断一時金が大きな柱です。',
+  fit:'がん治療の初期費用に備えたい人', tags:[['診断一時金','good']] },
+{ name:'就業不能保険', icon:'💼', cost:'中くらい', period:'一定期間', refund:'ほぼなし', pay:'期間中ずっと払う',
+  desc:'病気やケガで長く働けなくなったとき、毎月の給付金で生活費を補う保険。死亡保障ではなく「生きている間の収入減」に備えます。',
+  fit:'働けなくなるリスクが心配な現役世代', tags:[['毎月給付','good']] },
+{ name:'個人年金保険', icon:'👴', cost:'貯蓄型', period:'老後', refund:'年金受取', pay:'年金開始まで払う（終わりあり）',
+  desc:'老後の資金準備のための保険。保険料を積み立てて、決まった年齢から年金形式で受け取ります。個人年金保険料控除の対象です。',
+  fit:'老後資金をコツコツ準備したい人', tags:[['老後資金','good'],['税控除あり','good']] }
+];
+
+const PUBS = [
+{ name:'遺族基礎年金', body:'18歳までの子がいる配偶者（または子）が受け取れる年金。2025年度は年831,696円に、子の加算（1人目・2人目は各約23.9万円、3人目以降は各約8万円）が付きます。子がいない配偶者は対象外です。' },
+{ name:'遺族厚生年金', body:'会社員・公務員だった方が亡くなった場合に、配偶者等が受け取れる年金。金額は生前の収入と加入期間で決まります。子がいない配偶者も、条件を満たせば受け取れます（中高齢寡婦加算など）。' },
+{ name:'高額療養費制度', body:'医療費の自己負担に月の上限を設ける制度。一般的な所得（年収約370万〜770万円）の場合、上限は「80,100円＋（医療費−267,000円）×1%」が目安で、大きな手術でも自己負担は月9万円前後に収まることが多いです。' },
+{ name:'傷病手当金', body:'会社員が病気やケガで休み、給与が出ないときに健康保険から出る手当。給与の約3分の2が、最長で通算1年6か月支給されます（自営業の国民健康保険には原則ありません）。' },
+{ name:'障害年金', body:'病気やケガで生活や仕事に制限が出たときに受け取れる年金。障害基礎年金（1級・2級）と障害厚生年金（1級〜3級）があり、がんや精神疾患なども対象になり得ます。' },
+{ name:'団体信用生命保険（団信）', body:'住宅ローンの契約者が亡くなったり高度障害になったりしたとき、残りのローンが完済される仕組み。住宅購入時に加入していることが多く、その場合はローン分の死亡保障は別に用意しなくて済みます。' }
+];
+
+let premium = false;
+try { premium = localStorage.getItem('hokenPremium') === '1'; } catch(e) {}
+
+function buildCmp(){
+  const list = document.getElementById('cmpList');
+  list.innerHTML = '';
+  TYPES.forEach((t, i)=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    if(!premium && i >= 4){
+      card.innerHTML = '<div class="lockCover" onclick="openPaywall()">🔒 ' + t.icon + ' ' + t.name + '（プレミアム）</div>';
+    } else {
+      card.innerHTML = '<h3>' + t.icon + ' ' + t.name + '</h3>' +
+      '<p style="margin-bottom:6px;">' + t.tags.map(x=>'<span class="tag ' + x[1] + '">' + x[0] + '</span>').join('') + '</p>' +
+      '<p>' + t.desc + '</p>' +
+      '<p style="margin-top:6px;"><b>保険料の傾向：</b>' + t.cost + '　<b>期間：</b>' + t.period + '　<b>解約返戻金：</b>' + t.refund + '</p>' +
+      '<p style="margin-top:4px;"><b>保険料の払い方：</b>' + (t.pay || '') + '</p>' +
+      '<p style="margin-top:4px;"><b>向いている人：</b>' + t.fit + '</p>';
+    }
+    list.appendChild(card);
+  });
+  if(premium){
+    const tbl = document.createElement('div');
+    tbl.className = 'card';
+    tbl.innerHTML = '<h3>📋 一覧表でくらべる</h3><table class="cmp"><tr><th>種類</th><th>保険料</th><th>期間</th><th>払い方</th><th>返戻金</th></tr>' +
+      TYPES.map(t=>'<tr><td>' + t.name + '</td><td>' + t.cost + '</td><td>' + t.period + '</td><td>' + (t.pay || '') + '</td><td>' + t.refund + '</td></tr>').join('') + '</table>';
+    list.appendChild(tbl);
+  }
+}
+
+function buildPubs(){
+  const list = document.getElementById('pubList');
+  list.innerHTML = '';
+  PUBS.forEach((p, i)=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    if(!premium && i >= 2){
+      card.innerHTML = '<div class="lockCover" onclick="openPaywall()">🔒 ' + p.name + '（プレミアム）</div>';
+    } else {
+      card.innerHTML = '<h3>' + p.name + '</h3><p>' + p.body + '</p>';
+    }
+    list.appendChild(card);
+  });
+}
+
+function runDiag(){
+  const age = +document.getElementById('dAge').value || 0;
+  const spouse = document.getElementById('dSpouse').value === '1';
+  const child = +document.getElementById('dChild').value || 0;
+  const cost = +document.getElementById('dCost').value || 0;
+  const loan = +document.getElementById('dLoan').value || 0;
+  const save = +document.getElementById('dSave').value || 0;
+  const years = Math.max(0, 22 - child);
+  const lifeCost = Math.round(cost * 12 * years * 0.7);
+  const gross = lifeCost + loan;
+  const pensionEst = (spouse && child > 0) ? Math.round(130 * years) : 0;
+  const need = Math.max(0, gross - save - (premium ? pensionEst : 0));
+  let html = '<div class="result"><p class="small">必要保障額の目安</p><p class="big">約 ' + need.toLocaleString() + ' 万円</p>';
+  if(premium){
+    html += '<p style="margin-top:8px;">内訳</p>' +
+    '<p class="small">生活費分（月' + cost + '万円 × 12か月 × ' + years + '年 × 0.7）</p><div class="bar"><div style="width:' + Math.min(100, gross ? lifeCost/gross*100 : 0) + '%"></div></div>' +
+    '<p>生活費分：約 ' + lifeCost.toLocaleString() + ' 万円<br>住宅ローン分：約 ' + loan.toLocaleString() + ' 万円<br>差し引く貯蓄：約 ' + save.toLocaleString() + ' 万円<br>遺族年金の見込み（概算）：約 ' + pensionEst.toLocaleString() + ' 万円</p>';
+  } else {
+    html += '<p class="small" style="margin-top:6px;">※無料版では遺族年金の見込み額を差し引いていません。プレミアムでは内訳と見込み額が表示されます。</p>' +
+    '<div class="lockCover" onclick="openPaywall()" style="margin-top:8px;">🔒 内訳を見る（プレミアム）</div>';
+  }
+  html += '<p class="small" style="margin-top:8px;">※あくまで概算の目安です。配偶者の収入、住居費、教育費などで大きく変わります。</p></div>';
+  document.getElementById('diagResult').innerHTML = html;
+}
+
+function openPaywall(){
+  if(premium){ alert('プレミアムは有効です。'); return; }
+  document.getElementById('paywall').classList.add('open');
+}
+function closePaywall(){ document.getElementById('paywall').classList.remove('open'); }
+function applyLocks(){
+  const card = document.getElementById('premiumCard');
+  const card2 = document.getElementById('profPremiumCard');
+  if(premium){
+    card.innerHTML = '<h2>👑 プレミアム有効</h2><p>全コンテンツをご利用いただけます。ありがとうございます。</p>';
+    card2.style.display = 'none';
+  }
+}
+function unlockPremium(){
+  try { localStorage.setItem('hokenPremium', '1'); } catch(e) {}
+  premium = true;
+  closePaywall();
+  applyLocks(); buildCmp(); buildPubs();
+  alert('プレミアムが有効になりました。ありがとうございます。');
+}
+document.getElementById('buyBtn').addEventListener('click', unlockPremium);
+document.getElementById('restoreBtn').addEventListener('click', ()=>{
+  if(premium){ alert('プレミアムは有効です。'); closePaywall(); }
+  else { alert('復元できる購入が見つかりませんでした（プレビュー版では購入ボタンで解放されます）。'); }
+});
+
+buildCmp();
+buildPubs();
+applyLocks();
+</script>
 </body>
 </html>
